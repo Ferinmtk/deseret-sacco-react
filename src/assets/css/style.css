@@ -1,0 +1,426 @@
+/* ===========================
+   GLOBAL RESET & BASE STYLES
+=========================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: clamp(16px, 1.2vw, 20px);
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ===========================
+   NAVBAR STYLES
+=========================== */
+.custom-navbar {
+  background: transparent;
+  transition: background-color 0.8s ease, padding 0.3s ease;
+  padding: 0.4rem 0.8rem;
+  z-index: 9999;
+}
+
+.custom-navbar.scrolled {
+  background-color: rgba(35, 71, 53, 0.95);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.navbar-nav .nav-link,
+.portal-link {
+  color: #fff !important;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.portal-link:hover {
+  color: #0dcaf0 !important;
+}
+
+.nav-link.active,
+.portal-link.active {
+  color: #81b3e0 !important;
+  font-weight: 800;
+}
+
+.navbar-nav .nav-link::after,
+.portal-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  width: 100%;
+  height: 2px;
+  background-color: #0dcaf0;
+  transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after,
+.portal-link:hover::after,
+.nav-link.active::after,
+.portal-link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ===========================
+   HERO SECTIONS
+=========================== */
+.hero, .about-hero, .services-hero, .join-hero, .contact-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  position: relative;
+  text-align: center;
+}
+
+.hero {
+  height: 100vh;
+  background: url("/img/hero.jpeg") center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0,0,0,0.55);
+  z-index: 0;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-hero {
+  height: 60vh;
+  background: url('./assets/img/service.avif') center/cover no-repeat;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+
+.services-hero {
+  height: 60vh;
+  background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('/img/service.avif') center/cover no-repeat;
+}
+
+.join-hero {
+  height: 60vh;
+  background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('/img/temple.jpg') center/cover no-repeat;
+}
+
+.contact-hero {
+  height: 60vh;
+  background: url("/img/contact.avif") center/cover no-repeat;
+}
+
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.contact-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+.fade-in, .fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-hero h1, .about-hero p {
+  animation: slideInFromTop 1.5s ease-out forwards;
+}
+
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-90px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   SECTIONS & SPACING
+=========================== */
+.scroll-section, .faq-section, .resources-header {
+  padding: 60px 20px;
+}
+
+.bg-light { background-color: #f8f9fa; }
+.text-center { text-align: center; }
+
+footer {
+  background: #02d1af;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===========================
+   ABOUT PAGE SPECIFIC
+=========================== */
+.about-section h2, .about-section h3 { color: #004b23; margin-bottom: 15px; }
+.about-section p, .about-section li { color: #333; line-height: 1.7; }
+.about-section img { max-width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.about-section .bi { color: #198754; transition: transform 0.3s ease; }
+.about-section .bi:hover { transform: scale(1.2); }
+.about-section .row.text-center .col-md-3,
+.about-section .row.text-center .col-md-4 {
+  background: #fff; padding: 20px; border-radius: 10px; margin: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08); transition: all 0.3s ease;
+}
+.about-section .row.text-center .col-md-3:hover,
+.about-section .row.text-center .col-md-4:hover {
+  transform: translateY(-5px); box-shadow: 0 6px 58px rgba(0,0,0,0.15); background: #f8f9fa;
+}
+
+/* ===========================
+   SERVICES
+=========================== */
+.service-card {
+  background: #fff;
+  border-radius: 45px;
+  transition: all 1.5s ease;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.service-card:hover {
+  box-shadow: 0 0 95px rgba(0,123,255,0.4);
+  transform: translateY(-30px);
+}
+.service-card .learn-more { display: none; }
+.service-card:hover .learn-more { display: inline-block; }
+
+/* ===========================
+   JOIN PAGE ENHANCEMENTS
+=========================== */
+
+/* Membership & Corporate Membership Cards */
+.join-hero + section .row > div {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.join-hero + section .row > div:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  background: #f0f8ff;
+}
+
+/* Benefits Cards */
+.join-hero ~ section .row.text-center .col-md-3 {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+}
+
+.join-hero ~ section .row.text-center .col-md-3:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+  background: #e6f2ff;
+}
+
+/* Benefit Icons */
+.join-hero ~ section .row.text-center .col-md-3 i {
+  font-size: 2.5rem;
+  color: #0dcaf0;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.join-hero ~ section .row.text-center .col-md-3:hover i {
+  transform: scale(1.3) rotate(5deg);
+  color: #004080;
+}
+
+/* Securities/Collateral Cards */
+.join-hero ~ section + section .row .col-md-8 ul li {
+  background: #f8f9fa;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.join-hero ~ section + section .row .col-md-8 ul li:hover {
+  background: #e6f2ff;
+  transform: translateX(5px);
+}
+
+/* CTA Button */
+.join-hero ~ section.text-center a.btn {
+  font-size: 1.2rem;
+  padding: 14px 28px;
+  border-radius: 50px;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.join-hero ~ section.text-center a.btn:hover {
+  transform: scale(1.05);
+  background: #fff;
+  color: #004d40;
+}
+
+/* ===========================
+   CONTACT PAGE
+=========================== */
+form input, form textarea { border-radius: 8px; border: 1px solid #ccc; }
+
+.map-container {
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.map-button {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  background-color: #004d40;
+  border: none;
+  transition: 0.3s ease;
+}
+.map-button:hover {
+  background-color: #00695c;
+  transform: scale(1.05);
+}
+
+/* ===========================
+   FAQ SECTION
+=========================== */
+.faq-section {
+  background: #f8f9fa;
+}
+
+.faq-section .section-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #004080;
+}
+
+.accordion { max-width: 900px; margin: 0 auto; }
+
+.accordion-item {
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.accordion-header {
+  width: 100%; text-align: left; padding: 15px 20px;
+  font-size: 1.1rem; font-weight: 600;
+  background: #e9f2ff; cursor: pointer; transition: background 0.3s;
+}
+
+.accordion-header:hover { background: #d6e8ff; }
+.accordion-header.active { background: #004080; color: #fff; }
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 20px;
+}
+
+.accordion-body p, .accordion-body ol {
+  padding: 15px 0; margin: 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===========================
+   RESOURCES PAGE
+=========================== */
+.resources-header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #234735;
+  color: #fff;
+}
+
+.resources-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.resources-header p { font-size: 1.1rem; }
+
+.resources-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.resource-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.resource-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+.resource-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: #234735; }
+.resource-card p { font-size: 0.95rem; margin-bottom: 1rem; }
+.resource-card a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e63946;
+  color: #e63946;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.resource-card a:hover {
+  background: #e63946;
+  color: #fff;
+}
+
+/* ===========================
+   RESPONSIVE TWEAKS
+=========================== */
+@media (max-width: 768px) {
+  .navbar-nav .nav-link, .portal-link { font-size: 0.85rem; margin-left: 6px; }
+  .hero, .about-hero, .services-hero, .join-hero, .contact-hero { height: 50vh; }
+  .about-hero h1 { font-size: 2rem; }
+  .about-hero p { font-size: 1rem; }
+}
